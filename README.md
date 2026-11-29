@@ -1,102 +1,98 @@
-# E-Commerce Data Analysis & Streamlit Dashboard :bar_chart:
+# E-Commerce Data Analysis & Streamlit Dashboard
 
-Proyek akhir analisis data pada program Fundamental Analisis Data oleh Dicoding. Proyek ini melakukan eksplorasi data komprehensif pada **E-Commerce Public Dataset** (Brazilian E-Commerce by Olist), mencakup proses Data Wrangling, Exploratory Data Analysis (EDA), Visualisasi Data, Analisis Lanjutan (RFM Analysis & Geospatial Demographics), serta penyajian dashboard interaktif berbasis Streamlit.
+![Program](https://img.shields.io/badge/Dicoding-Fundamental_Analisis_Data-2F81F7?style=flat-square)
+![Python](https://img.shields.io/badge/Python-pandas_|_seaborn-555555?style=flat-square&logo=python&logoColor=white)
+![Streamlit](https://img.shields.io/badge/Streamlit-Dashboard-555555?style=flat-square&logo=streamlit&logoColor=white)
+[![Live](https://img.shields.io/badge/Live-Streamlit_Cloud-2EA44F?style=flat-square)](https://ecommerce-dashboard-dicoding-gabriel.streamlit.app/)
 
----
+Analisis data transaksi e-commerce Brasil (Olist) periode 2017–2018 untuk menemukan kategori produk paling menguntungkan dan mengukur dampak keterlambatan pengiriman terhadap kepuasan pelanggan. Hasilnya disajikan dalam dashboard Streamlit interaktif.
 
-## 📌 Pertanyaan Bisnis
-1. **Pertanyaan 1:** Kategori produk apa saja yang menghasilkan total revenue tertinggi dan terendah selama periode 2017 – 2018?
-2. **Pertanyaan 2:** Bagaimana pengaruh status keterlambatan pengiriman terhadap rata-rata skor ulasan (*review score*) pelanggan pada tahun 2017 – 2018?
+| | |
+|---|---|
+| **Program** | Dicoding — Belajar Fundamental Analisis Data |
+| **Jenis** | Individu |
+| **Tautan** | [Dashboard Streamlit Cloud](https://ecommerce-dashboard-dicoding-gabriel.streamlit.app/) |
 
----
+## Ringkasan
 
-## 📁 Struktur Direktori
+Proyek ini menjalankan alur analisis data lengkap, mulai dari *data wrangling*, eksplorasi, visualisasi, hingga analisis lanjutan (RFM dan sebaran geografis), lalu merangkumnya dalam dashboard yang bisa difilter berdasarkan rentang waktu dan wilayah.
+
+**Pertanyaan / tujuan analisis:**
+
+1. Kategori produk apa saja yang menghasilkan total revenue tertinggi dan terendah selama periode 2017–2018?
+2. Bagaimana pengaruh status keterlambatan pengiriman terhadap rata-rata skor ulasan pelanggan pada 2017–2018?
+
+## Dataset
+
+| | |
+|---|---|
+| **Sumber** | E-Commerce Public Dataset (Brazilian E-Commerce by Olist) |
+| **Cakupan** | 6 tabel: pesanan, item pesanan, produk, terjemahan kategori, ulasan, dan pelanggan; dianalisis untuk 2017–2018 (96.478 pesanan berstatus *delivered*) |
+| **Fitur utama** | `price`, `order_purchase_timestamp`, `delivery_status`, `product_category_name_english`, `review_score`, `customer_state` |
+
+## Struktur Repositori
+
 ```text
-submission/
+.
 ├── dashboard/
-│   ├── main_data.csv              # Dataset gabungan yang telah dibersihkan
-│   └── dashboard.py               # Aplikasi dashboard interaktif Streamlit
-├── data/
-│   ├── customers_dataset.csv
-│   ├── order_items_dataset.csv
-│   ├── order_reviews_dataset.csv
-│   ├── orders_dataset.csv
-│   ├── product_category_name_translation.csv
-│   └── products_dataset.csv
-├── Proyek_Analisis_Data.ipynb     # Notebook Jupyter lengkap berisi analisis data dan visualisasi
-├── README.md                      # Panduan menjalankan proyek
-├── requirements.txt               # Daftar dependensi library
-└── url.txt                        # Tautan dashboard pada Streamlit Cloud
+│   ├── dashboard.py            # Aplikasi dashboard Streamlit
+│   └── main_data.csv           # Data gabungan yang sudah dibersihkan (dipakai dashboard)
+├── Proyek_Analisis_Data.ipynb  # Notebook analisis lengkap
+├── requirements.txt            # Daftar dependensi
+├── url.txt                     # Tautan dashboard di Streamlit Cloud
+└── README.md
 ```
 
----
+## Metodologi
 
-## 🌐 Live Dashboard
-Aplikasi dashboard ini telah di-deploy ke Streamlit Cloud dan dapat diakses publik melalui:
-🔗 **[Streamlit Cloud Dashboard](https://ecommerce-dashboard-dicoding-gabriel.streamlit.app/)**
+1. **Gathering data**: memuat 6 tabel CSV dan menghubungkannya lewat `order_id`, `product_id`, dan `customer_id`.
+2. **Assessing & cleaning**: mengubah kolom tanggal ke `datetime`, menerjemahkan kategori produk ke bahasa Inggris, dan mengisi 610 kategori kosong dengan `others`.
+3. **Feature engineering**: menandai status pengiriman *On Time* atau *Late* dengan membandingkan tanggal tiba aktual dan estimasi.
+4. **EDA & visualisasi**: menghitung revenue per kategori serta distribusi skor ulasan per status pengiriman.
+5. **Analisis lanjutan**: segmentasi RFM (*Recency, Frequency, Monetary*) dan sebaran pesanan per negara bagian.
 
----
+## Hasil Utama
 
-## ⚙️ Panduan Menjalankan Proyek
+**Revenue per kategori (2017–2018):**
 
-### 1. Prasyarat
-Pastikan sistem Anda telah terinstal **Python 3.8+**.
+| Tertinggi | Revenue | Terendah | Revenue |
+|---|---|---|---|
+| `health_beauty` | R$ 1.233.029 | `security_and_services` | R$ 283 |
+| `watches_gifts` | R$ 1.184.281 | `fashion_childrens_clothes` | R$ 552 |
+| `bed_bath_table` | R$ 1.023.238 | `cds_dvds_musicals` | R$ 730 |
 
-### 2. Membuat dan Mengaktifkan Virtual Environment
-Sangat disarankan menggunakan virtual environment agar dependensi terisolasi dengan rapi.
+**Pengiriman dan kepuasan pelanggan:**
 
-- **Windows (PowerShell):**
-  ```powershell
-  python -m venv venv
-  .\venv\Scripts\Activate.ps1
-  ```
+- 92,2% pesanan tiba tepat waktu dan 7,8% terlambat.
+- Rata-rata skor ulasan turun dari **4,29** (tepat waktu) menjadi **2,25** (terlambat).
+- 56,6% pelanggan dengan pesanan terlambat memberi bintang 1.
 
-- **Linux / macOS (Bash):**
-  ```bash
-  python3 -m venv venv
-  source venv/bin/activate
-  ```
+**RFM dan geografis:**
 
-### 3. Menginstal Dependensi
-Instal semua package yang tercantum pada berkas `requirements.txt`:
+- Sekitar 97% pelanggan hanya berbelanja sekali; rata-rata nilai belanja R$ 137.
+- Pesanan terpusat di wilayah tenggara Brasil: São Paulo (SP) menyumbang lebih dari 40%, disusul Rio de Janeiro (RJ) dan Minas Gerais (MG).
+
+## Rekomendasi
+
+1. Mengkalibrasi ulang estimasi tanggal tiba dan memberi notifikasi atau kompensasi proaktif saat pesanan berpotensi terlambat.
+2. Memperkuat kategori unggulan dan mengevaluasi ulang kategori dengan revenue sangat rendah.
+3. Menjalankan program loyalitas untuk pembeli satu kali dan mengoptimalkan pusat distribusi di SP, RJ, dan MG.
+
+## Cara Menjalankan
+
 ```bash
+python -m venv venv
+# Windows: .\venv\Scripts\Activate.ps1   |   Linux/macOS: source venv/bin/activate
 pip install -r requirements.txt
-```
-atau pada Windows:
-```powershell
-python -m pip install -r requirements.txt
-```
-
-### 4. Menjalankan Dashboard Streamlit
-Jalankan salah satu perintah berikut pada terminal:
-```powershell
-# Rekomendasi (berjalan lancar di semua sistem operasi & Windows PowerShell):
 python -m streamlit run dashboard/dashboard.py
-
-# Atau menggunakan CLI Streamlit langsung:
-streamlit run dashboard/dashboard.py
 ```
-atau jika berada di dalam folder `dashboard`:
-```powershell
-cd dashboard
-python -m streamlit run dashboard.py
-```
-Aplikasi dashboard akan otomatis terbuka pada peramban web di alamat `http://localhost:8501`.
 
----
+Dashboard akan terbuka di `http://localhost:8501`. Notebook analisis membutuhkan 6 berkas CSV dataset asli di folder `data/`, yang tidak disertakan di repositori ini.
 
-## 📊 Ringkasan Temuan & Rekomendasi Bisnis
-1. **Performa Kategori Produk:**
-   - Kategori berpenghasilan tertinggi dipimpin oleh **health_beauty**, **watches_gifts**, dan **bed_bath_table** dengan kontribusi jutaan Brazilian Real (BRL).
-   - Kategori terendah seperti **security_and_services** dan **fashion_childrens_clothes** memiliki volume dan revenue sangat kecil, perlu dievaluasi penataan katalognya.
-2. **Keterlambatan Logistik & Kepuasan Pelanggan:**
-   - Keterlambatan pengiriman berakibat fatal pada kepuasan pelanggan: skor ulasan anjlok dari **4.29 / 5.0 (On Time)** menjadi **2.25 / 5.0 (Late)**.
-   - Lebih dari **56%** pelanggan yang mengalami pesanan terlambat langsung memberikan rating terburuk (bintang 1).
-   - Diperlukan kalibrasi SLA estimasi kedatangan yang lebih realistis dan sistem kompensasi/notifikasi proaktif untuk mencegah churn.
-3. **Analisis Lanjutan (RFM & Geospasial):**
-   - Mayoritas pembeli (~97%) bertransaksi satu kali (*one-time buyers*), menandakan potensi besar untuk strategi program loyalitas / repeat order.
-   - Sebaran pelanggan terkonsentrasi kuat di wilayah Tenggara Brazil, khususnya negara bagian **São Paulo (SP)** (>40% transaksi), **Rio de Janeiro (RJ)**, dan **Minas Gerais (MG)**.
+## Teknologi
 
----
-**Author:** Gabriel Jel Blessly Aipassa
-Dicoding Academy - Fundamental Analisis Data Project
+Python, pandas, NumPy, Matplotlib, seaborn, Streamlit, dan Babel.
+
+## Penulis
+
+**Gabriel Jel Blessly Aipassa** — [GitHub @BlesslyA](https://github.com/BlesslyA)
