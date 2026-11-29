@@ -91,7 +91,14 @@ Dashboard akan terbuka di `http://localhost:8501`. Notebook analisis membutuhkan
 
 ## Teknologi
 
-Python, pandas, NumPy, Matplotlib, seaborn, Streamlit, dan Babel.
+![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![pandas](https://img.shields.io/badge/pandas-150458?style=for-the-badge&logo=pandas&logoColor=white)
+![NumPy](https://img.shields.io/badge/NumPy-013243?style=for-the-badge&logo=numpy&logoColor=white)
+![Matplotlib](https://img.shields.io/badge/%F0%9F%93%88%20Matplotlib-11557C?style=for-the-badge)
+![seaborn](https://img.shields.io/badge/%F0%9F%8C%8A%20seaborn-4C72B0?style=for-the-badge)
+![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)
+![Babel](https://img.shields.io/badge/%F0%9F%8C%8D%20Babel-6C757D?style=for-the-badge)
+![Jupyter](https://img.shields.io/badge/Jupyter-F37626?style=for-the-badge&logo=jupyter&logoColor=white)
 
 ## Penulis
 
